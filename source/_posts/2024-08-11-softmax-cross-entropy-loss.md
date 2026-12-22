@@ -1,7 +1,9 @@
 ---
 title: "Softmax + Cross-Entropy Loss = Simple Logit Gradient"
 date: 2024-08-10 22:42:00
-categories: "DL Fundations"
+updated: 2024-08-10 22:42:00
+description: "A derivation of the softmax cross-entropy logit gradient p − y, and why this does not guarantee nonvanishing gradients."
+categories: "DL Foundations"
 tags: ["deep learning"]
 
 comment: true
@@ -53,7 +55,7 @@ $$\begin{align*}\frac{\partial p_c}{\partial z_j} &= \frac{\partial}{\partial z_
 
 The derivation applies the quotient rule with no additional tricks.
 
-# Calcualte $\frac{\partial L}{\partial z_j}=\frac{\partial L}{\partial p_c}\frac{\partial p_c}{\partial z_j}$
+# Calculate $\frac{\partial L}{\partial z_j}=\frac{\partial L}{\partial p_c}\frac{\partial p_c}{\partial z_j}$
 
 Applying the chain rule
 

@@ -1,6 +1,8 @@
 ---
-title: "An Minimalistic Introduction to einsum"
+title: "A Minimalistic Introduction to einsum"
 date: 2022-05-03 16:02:00
+updated: 2022-05-03 16:02:00
+description: "A compact guide to einsum, with examples of summation, multiplication, transposition, diagonals, and broadcasting."
 categories: "Coding"
 tags: ["numpy", "pytorch", "einsum"]
 

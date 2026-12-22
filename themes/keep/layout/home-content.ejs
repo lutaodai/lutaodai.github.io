@@ -1,5 +1,5 @@
 <style>
-.academic-home{max-width:960px;margin:0 auto;padding:24px 12px;color:var(--text-color)}
+.academic-home{max-width:960px;margin:0 auto;padding:24px 12px;color:var(--default-text-color)}
 .academic-intro{padding:32px 0 44px;border-bottom:1px solid #8895a6}
 .academic-home .eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
 .academic-home h1{font:500 clamp(36px,6vw,64px)/1.12 Georgia,serif;margin:0 0 24px}
@@ -23,6 +23,14 @@
 <p class="intro">Notes on machine learning, explainable AI, graph neural networks, and the mathematics behind them.</p>
 <div class="academic-links"><a href="<%- url_for('archives/') %>">All writing</a><a href="https://github.com/lutaodai">GitHub</a><a href="<%- url_for('about/') %>">About</a></div>
 </section>
+<section aria-labelledby="selected-heading"><h2 id="selected-heading">Selected writing</h2>
+<p>Three starting points for exploring the notes.</p>
+<ul class="selected-writing">
+<% const selected = ['2021-11-18-integrated-gradients/', '2022-03-20-query2box/', '2022-05-03-minimalistic-intro-einsum/'];
+selected.forEach(path => { const post = site.posts.toArray().find(p => p.path === path); if (!post) return; %>
+<li><h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3><p><%= post.description %></p></li>
+<% }); %>
+</ul></section>
 <section aria-labelledby="writing-heading"><h2 id="writing-heading">Writing</h2>
 <ul class="academic-posts">
 <% page.posts.forEach(post => { %>

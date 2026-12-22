@@ -6,7 +6,7 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "server": "hexo server",
-    "check": "python3 tests/check_site.py"
+    "check": "python3 tests/check_site.py && node tests/check_revision_dates.js"
   },
   "hexo": {
     "version": "5.3.0"

@@ -1,14 +1,14 @@
 <div class="fade-in-down-animation">
     <div class="article-content-container">
 
-        <div class="article-title">
+        <h1 class="article-title">
             <span class="title-hover-animation"><%= page.title %></span>
-        </div>
+        </h1>
 
         <% if (theme.base_info.author || config.author) { %>
             <div class="article-header">
                 <div class="avatar">
-                    <%- image_tag(theme.style.avatar) %>
+                    <%- image_tag(theme.style.avatar, {alt: '', loading: 'lazy'}) %>
                 </div>
                 <div class="info">
                     <div class="author">

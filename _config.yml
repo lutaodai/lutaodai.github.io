@@ -5,7 +5,7 @@
 # Site
 title: Lutao Dai
 subtitle: ''
-description: ''
+description: 'Research notes by Lutao Dai on machine learning, explainable AI, graph neural networks, and mathematics.'
 keywords:
 author: Lutao Dai
 language: en
@@ -70,6 +70,7 @@ index_generator:
 # Category & Tag
 default_category: uncategorized
 category_map:
+  DL Foundations: DL-Fundations
 tag_map:
 
 # Metadata elements

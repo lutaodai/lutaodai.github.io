@@ -35,3 +35,9 @@ Credentials, node_modules, caches, generated output and local deployment history
 ## Rollback
 
 Revert a merged source change through another pull request. For migration rollback, the historical generated-site commits remain in Git history; switching Pages back to a dedicated branch containing the last generated deployment is possible without rewriting history.
+
+## Publication and revision dates
+
+The six legacy articles explicitly keep `updated` equal to `date`, as requested. They do not acquire a new date from a rebuild or this editorial pass. New posts created using the scaffold include `revision_tracking: git`: their revised date comes from the latest commit touching that article (never earlier than publication). Before the first commit, the explicit `updated` date is used. GitHub Actions checks out full history. A later content-edit commit advances the revised date automatically; rebuilding alone does not. Remove `revision_tracking` to manage an article's `updated` date manually.
+
+Each new article should also have a one-sentence `description` for search and sharing. Use informative alt text for figures, and empty alt text for decorative images.

@@ -29,7 +29,9 @@ KEEP.initHeaderShrink = () => {
 
       domList.forEach(v => {
         v.addEventListener('click', () => {
-          document.body.classList.toggle('header-drawer-show');
+          const open = document.body.classList.toggle('header-drawer-show');
+          document.querySelector('.menu-bar').setAttribute('aria-expanded', String(open));
+          document.querySelector('.header-drawer').inert = !open;
         });
       });
     }

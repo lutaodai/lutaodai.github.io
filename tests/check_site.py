@@ -37,3 +37,33 @@ for page in root.rglob('*.html'):
         target = root / unquote(url.path.lstrip('/')) if url.path.startswith('/') else page.parent / unquote(url.path)
         assert target.exists(), f'Broken local link in {page}: {link}'
 print('Original URLs, homepage, navigation, feed, local links and math rendering passed.')
+
+class Metadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta, self.images, self.canonicals = {}, [], []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'meta':
+            self.meta[attrs.get('name', attrs.get('property'))] = attrs.get('content')
+        if tag == 'img':
+            self.images.append(attrs)
+        if tag == 'link' and attrs.get('rel') == 'canonical':
+            self.canonicals.append(attrs.get('href'))
+for slug in slugs:
+    html = (root / slug / 'index.html').read_text()
+    data = Metadata()
+    data.feed(html)
+    assert data.meta['description'] and data.meta['og:description'] == data.meta['description']
+    assert data.canonicals == [f'https://lutaodai.github.io/{slug}/']
+    assert data.meta['article:published_time'] == data.meta['article:modified_time'], slug
+    assert 'Published <time' in html and 'Revised <time' in html
+    assert all('alt' in img for img in data.images), f'Missing image alternative: {slug}'
+    assert '<h1 class="article-title">' in html
+for entry in entries:
+    assert entry.findtext('a:published', namespaces=ns) == entry.findtext('a:updated', namespaces=ns)
+assert (root / 'categories/DL-Fundations/index.html').is_file()
+home = (root / 'index.html').read_text()
+assert 'selected-writing' in home and 'Skip to content' in home
+assert 'A Minimalistic Introduction' in home and 'An Minimalistic Introduction' not in home
+print('Article metadata, fixed existing revision dates, image alternatives and legacy category URL passed.')
