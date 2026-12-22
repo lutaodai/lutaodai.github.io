@@ -97,3 +97,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .article-content mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .article-content mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; padding: 2px 0; }
 .article-content table { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 600px) {
+  .article-content-container { padding: 8px 0; box-shadow: none; border-radius: 0; }
+  .article-content-container .article-content { text-align: left; margin-top: 24px; }
+  .article-content-container .article-header { transform: none; height: auto; min-height: 46px; }
+  .article-content-container .article-header .info { width: auto; height: auto; min-height: 46px; }
+  .article-content-container .article-meta-info { font-size: 12px; line-height: 1.5; }
+}
