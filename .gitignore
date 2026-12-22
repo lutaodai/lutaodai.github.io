@@ -7,3 +7,5 @@ db.json
 .env.*
 *.log
 .backup*/
+
+browser-preview/

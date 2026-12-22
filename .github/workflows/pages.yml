@@ -22,6 +22,21 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
+      - name: Check desktop and phone layouts
+        env:
+          NODE_PATH: ${{ runner.temp }}/blog-browser/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/blog-browser" playwright@1.48.2 --no-audit --no-fund
+          node "$RUNNER_TEMP/blog-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          node tests/browser_layout.cjs
+      - name: Save layout screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: responsive-preview
+          path: browser-preview/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Save preview for review
         uses: actions/upload-artifact@v7
         with:

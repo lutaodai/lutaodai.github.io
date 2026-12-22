@@ -2,8 +2,11 @@
 
     <div class="header-content<%- (theme.style.first_screen.enable === true && is_home() && !page.prev) ? ' has-first-screen' : '' %>">
         <div class="left">
-            <a class="logo-title" href="/">
-                <%= theme.base_info.title || config.title || 'Keep theme' %>
+            <% const brand = theme.base_info.title || config.title;
+               const brandParts = brand.split(' · '); %>
+            <a class="logo-title" href="<%- url_for('/') %>" aria-label="<%= brand %>">
+                <span class="brand-primary"><%= brandParts[0] %></span>
+                <% if (brandParts.length > 1) { %><span class="brand-secondary"><span class="brand-separator" aria-hidden="true"> · </span><%= brandParts.slice(1).join(' · ') %></span><% } %>
             </a>
         </div>
 
