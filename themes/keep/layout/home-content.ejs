@@ -1,0 +1,36 @@
+<style>
+.academic-home{max-width:960px;margin:0 auto;padding:24px 12px;color:var(--text-color)}
+.academic-intro{padding:32px 0 44px;border-bottom:1px solid #8895a6}
+.academic-home .eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
+.academic-home h1{font:500 clamp(36px,6vw,64px)/1.12 Georgia,serif;margin:0 0 24px}
+.academic-home .intro{max-width:640px;font-size:18px;line-height:1.8}
+.academic-home a{text-decoration:underline;text-underline-offset:4px}
+.academic-home a:focus-visible{outline:3px solid #ba7635;outline-offset:5px}
+.academic-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+.academic-home h2{font:500 28px Georgia,serif;margin:36px 0 24px}
+.academic-posts{list-style:none;padding:0!important;margin:0}
+.academic-posts li{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid #8895a655}
+.academic-posts time{font-size:14px;line-height:1.8}
+.academic-posts h3{font:500 22px/1.4 Georgia,serif;margin:0 0 8px}
+.academic-posts p{font-size:14px;line-height:1.7;margin:0}
+@media(max-width:600px){.academic-posts li{grid-template-columns:1fr;gap:8px}.academic-intro{padding-top:12px}.academic-home{padding:12px 4px}}
+@media(prefers-reduced-motion:reduce){.academic-home *{animation:none!important;transition:none!important}}
+</style>
+<div class="academic-home">
+<section class="academic-intro" aria-labelledby="profile-name">
+<p class="eyebrow">Research notes &amp; technical writing</p>
+<h1 id="profile-name"><%= config.author %></h1>
+<p class="intro">Notes on machine learning, explainable AI, graph neural networks, and the mathematics behind them.</p>
+<div class="academic-links"><a href="<%- url_for('archives/') %>">All writing</a><a href="https://github.com/lutaodai">GitHub</a><a href="<%- url_for('about/') %>">About</a></div>
+</section>
+<section aria-labelledby="writing-heading"><h2 id="writing-heading">Writing</h2>
+<ul class="academic-posts">
+<% page.posts.forEach(post => { %>
+<li><time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time><div>
+<h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+<p><%= post.categories.map(category => category.name).join(' · ') %></p>
+</div></li>
+<% }) %>
+</ul></section>
+<div class="home-paginator"><%- partial('_partial/paginator', {pageObject: page}) %></div>
+</div>
