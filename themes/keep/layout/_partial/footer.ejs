@@ -1,12 +1,17 @@
 <footer class="footer">
     <div class="info-container">
         <div class="copyright-info info-item">
-            &copy;
-            <% if (theme.footer.since) { %>
-              <span><%= theme.footer.since %></span> -
-            <% } %>
-            <%= date(new Date(), 'YYYY') %> <i class="fas fa-heart icon-animate"></i> <a href="/"><%= theme.base_info.author || config.author %></a>
+            <% const currentYear = Number(date(new Date(), 'YYYY'));
+               const firstYear = Number(theme.footer.since);
+               const years = firstYear > 0 && firstYear < currentYear ? firstYear + '–' + currentYear : currentYear; %>
+            <span>&copy; <%= years %> <a href="<%- url_for('/') %>"><%= theme.base_info.author || config.author %></a></span>
         </div>
+        <nav class="footer-links info-item" aria-label="Footer">
+            <% if (theme.rss.enable && config.feed) { %>
+                <a href="<%- url_for(config.feed.path) %>">RSS feed</a>
+            <% } %>
+            <a href="https://github.com/lutaodai">GitHub</a>
+        </nav>
         <% if (theme.website_count.busuanzi_count.enable === true) { %>
             <script async <%= theme.pjax.enable === true ? 'data-pjax' : '' %> src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
             <div class="website-count info-item">
@@ -23,7 +28,7 @@
             </div>
         <% } %>
         <div class="theme-info info-item">
-            <%- __('powered_by', '<a target="_blank" href="https://hexo.io">Hexo</a>') %> | <%- __('theme') %> <a class="theme-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep v<%= theme.version %></a>
+            <%- __('powered_by', '<a target="_blank" rel="noopener noreferrer" href="https://hexo.io">Hexo</a>') %> | <%- __('theme') %> <a class="theme-version" target="_blank" rel="noopener noreferrer" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
         </div>
     </div>
 </footer>
