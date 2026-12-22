@@ -1,7 +1,7 @@
 <div class="search-pop-overlay">
-    <div class="popup search-popup">
+    <div class="popup search-popup" role="dialog" aria-modal="true" aria-label="Search articles">
         <div class="search-header">
-          <span class="search-input-field-pre">
+          <span class="search-input-field-pre" role="button" tabindex="0" aria-label="Clear search">
             <i class="fas fa-keyboard"></i>
           </span>
             <div class="search-input-container">
@@ -11,10 +11,10 @@
                        placeholder="<%= __('search') %>"
                        spellcheck="false"
                        type="search"
-                       class="search-input"
+                       class="search-input" aria-label="Search articles"
                 >
             </div>
-            <span class="popup-btn-close">
+            <span class="popup-btn-close" role="button" tabindex="0" aria-label="Close search">
                 <i class="fas fa-times"></i>
             </span>
         </div>

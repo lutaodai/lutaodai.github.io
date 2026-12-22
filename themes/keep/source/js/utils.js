@@ -72,7 +72,8 @@ KEEP.initUtils = () => {
     // toggle show tools list
     toggleShowToolsList() {
       document.querySelector('.tool-toggle-show').addEventListener('click', () => {
-        document.querySelector('.side-tools-list').classList.toggle('show');
+        const visible = document.querySelector('.side-tools-list').classList.toggle('show');
+        document.querySelector('.tool-toggle-show').setAttribute('aria-expanded', String(visible));
       });
     },
 
@@ -197,6 +198,7 @@ KEEP.initUtils = () => {
             isBigImage = true;
             showHandle(imageViewerDom, isBigImage);
             targetImg.setAttribute('src', img.getAttribute('src'));
+            targetImg.alt = img.alt;
           });
         });
       } else {

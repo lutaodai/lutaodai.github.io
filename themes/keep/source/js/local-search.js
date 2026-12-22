@@ -245,9 +245,11 @@ KEEP.initLocalSearch = () => {
     searchInputDom.addEventListener('input', inputEventFunction);
   }
 
+  let searchTrigger;
   // Handle and trigger popup window
   document.querySelectorAll('.search-popup-trigger').forEach(element => {
     element.addEventListener('click', () => {
+      searchTrigger = element;
       document.body.style.overflow = 'hidden';
       document.querySelector('.search-pop-overlay').classList.add('active');
       setTimeout(() => searchInputDom.focus(), 500);
@@ -255,10 +257,19 @@ KEEP.initLocalSearch = () => {
     });
   });
 
+  document.querySelector('.search-popup').addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const items = Array.from(event.currentTarget.querySelectorAll('a[href], input, [tabindex="0"]'));
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {event.preventDefault(); last.focus();}
+    else if (!event.shiftKey && document.activeElement === last) {event.preventDefault(); first.focus();}
+  });
   // Monitor main search box
   const onPopupClose = () => {
+    if (!document.querySelector('.search-pop-overlay').classList.contains('active')) return;
     document.body.style.overflow = '';
     document.querySelector('.search-pop-overlay').classList.remove('active');
+    if (searchTrigger) searchTrigger.focus();
   };
 
   document.querySelector('.search-pop-overlay').addEventListener('click', event => {

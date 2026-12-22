@@ -20,7 +20,7 @@
                         </li>
                     <% } %>
                     <% if (theme.local_search.enable === true) { %>
-                        <li class="menu-item search search-popup-trigger">
+                        <li class="menu-item search search-popup-trigger" role="button" tabindex="0" aria-label="Search articles">
                             <i class="fas fa-search"></i>
                         </li>
                     <% } %>
@@ -28,16 +28,16 @@
             </div>
             <div class="mobile">
                 <% if (theme.local_search.enable === true) { %>
-                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                    <div class="icon-item search search-popup-trigger" role="button" tabindex="0" aria-label="Search articles"><i class="fas fa-search"></i></div>
                 <% } %>
-                <div class="icon-item menu-bar">
+                <div class="icon-item menu-bar" role="button" tabindex="0" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-navigation">
                     <div class="menu-bar-middle"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="header-drawer">
+    <div class="header-drawer" id="mobile-navigation" inert>
         <ul class="drawer-menu-list">
             <% for (let i in theme.menu) { %>
                 <li class="drawer-menu-item flex-center">

@@ -1,6 +1,8 @@
 ---
 title: "The Attention Interpretability Debate"
 date: 2021-12-15 19:37:54
+updated: 2021-12-15 19:37:54
+description: "A comparison of three papers on whether attention weights provide faithful explanations of model predictions."
 categories: "Explainable AI"
 tags: ["paper", "attention"]
 
@@ -38,7 +40,7 @@ If attention provides a faithful explanation, then
 Referencing feature importance measures are gradient-based feature importance ($\tau_g$) and leave-one-out feature importance ($\tau_{\text{loo}}$). While these measures themselves are insufficient for the interpretation of neural model behavior [2], they do provide measures of individual feature importance with known semantics [3].
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image005.3p0t9ex8evb4.png" width="45%" align="center">
+<img alt="Comparison of attention weights with gradient and leave-one-out feature importance." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image005.3p0t9ex8evb4.png" width="45%" align="center">
 <b>Image source: [1]</b>
 </p>
 
@@ -55,7 +57,7 @@ Therefore, they concluded that attention weights do not strongly or consistently
 They scramble the original attention weights and reassigning each value to input features randomly. They find that in many cases this process produces little difference to the prediction. However, for *positive* samples in specific datasets, this process leads to significant changes in prediction. They conjecture that this is due to a few tokens serving as high precision indicators for the positive classes. (They did not verify whether there exists a dominant attention weight for positive samples even though this is easily done)
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image009.2mlosvs8cslc.png" width="45%" align="center">
+<img alt="Changes in predictions after randomly permuting attention weights." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image009.2mlosvs8cslc.png" width="45%" align="center">
 <b>Image source: [1]</b>
 </p>
 
@@ -68,7 +70,7 @@ Adversarial attention is a set of attention weights that
 This process may uncover alternative but also plausible explanations. It assumes that attention provides sufficient yet not exhaustive rationales.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image010.z9bctt3rdrk.png" width="45%" align="center">
+<img alt="Adversarial attention optimization and its prediction-distance constraint." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image010.z9bctt3rdrk.png" width="45%" align="center">
 <b>Image source: [1]</b>
 </p>
 
@@ -106,7 +108,7 @@ The paper [4] investigates the interpretability of attentions under the context 
 **Experiment 1: the importance of a single attention weight**
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image025.743oy50srpq8.png" width="55%" align="center">
+<img alt="Representation-erasure experiment for measuring the effect of individual attention weights." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image025.743oy50srpq8.png" width="55%" align="center">
 <b>Image source: [4]</b>
 </p>
 
@@ -119,7 +121,7 @@ where $\mathbf{p}$ is the output distribution (class likelihood) and $\mathbf{q}
 Intuitively, $\Delta\text{JS}$  might be expected to be positive under this intuition, but this is not guaranteed. Plotting $\Delta\text{JS}$ against $\Delta\alpha=\alpha_{\{i^*\}}-\alpha_{\{r\}}$, where $\alpha$ represents attention score:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image043.raghse2lqb.png" width="55%" align="center">
+<img alt="Comparison of attention-weight differences with changes in Jensen–Shannon divergence." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image043.raghse2lqb.png" width="55%" align="center">
 <b>Image source: [4]</b>
 </p>
 
@@ -146,7 +148,7 @@ The four settings are
 Based on the results, the authors claim that they find better explanations than the one indicated by attention weights. Therefore, we should be skeptical about the notion of attention weights as importance indicators.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image051.76rskv4h24u8.png" width="100%" align="center">
+<img alt="Comparison of feature-erasure rankings and their effects on model decisions." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image051.76rskv4h24u8.png" width="100%" align="center">
 <b>Image source: [4]</b>
 </p>
 
@@ -188,7 +190,7 @@ Therefore, to establish a compelling argument against attentions as explanations
 If one forces the model to adopt uniform attention, then essentially the attention mechanism is turned off. If attention were important, one would expect a large drop in F1 scores. Authors deem in the last three tasks that attentions make trivial contributions. In future experiments, news data are dropped while SST is kept as a borderline.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image052.4cufmuj94yf4.png" width="55%" align="center">
+<img alt="Model performance with learned and uniform attention weights." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image052.4cufmuj94yf4.png" width="55%" align="center">
 <b>Image source: [5]</b>
 </p>
 
@@ -197,7 +199,7 @@ If one forces the model to adopt uniform attention, then essentially the attenti
 They repeat the training 8 times using different initialization seeds. This variance in the attention distributions is the baseline amount of variance and would be considered normal.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image053.11slap0nifw0.png" width="100%" align="center">
+<img alt="Variation in attention distributions across random initialization seeds." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image053.11slap0nifw0.png" width="100%" align="center">
 <b>Image source: [5]</b>
 </p>
 
@@ -206,7 +208,7 @@ SST distributions (c,e) are very robust to random seed change. This means that e
 **Experiment 3: is attention arbitrary/model-dependent?**
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image054.4kptak0fkvb4.png" width="55%" align="center">
+<img alt="Experiment transferring attention distributions to a non-contextual model." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image054.4kptak0fkvb4.png" width="55%" align="center">
 <b>Image source: [5]</b>
 </p>
 
@@ -222,7 +224,7 @@ They propose four weights distributions:
 The results are shown in the table below.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image055.4z8k4lbces8w.png" width="55%" align="center">
+<img alt="Results comparing uniform, trained, base-model, and adversarial attention distributions." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image055.4z8k4lbces8w.png" width="55%" align="center">
 <b>Image source: [5]</b>
 </p>
 
@@ -249,7 +251,7 @@ The TVD-JSD graph describes how will prediction similarity change as attention b
 Authors’ adversarial models reach comparable accuracy measured by F1 score, but when imposing adversarial attentions to Experiment 3, contrary to the fact that imposing attentions from the base LSTM model improves accuracy, adversarial attentions are “usually completely incapable of providing a non-contextual framework with useful guides”.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image069.2ij9ts38hdts.png" width="55%" align="center">
+<img alt="Tradeoff between prediction similarity and attention dissimilarity in adversarial models." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/image069.2ij9ts38hdts.png" width="55%" align="center">
 <b>Image source: [5]</b>
 </p>
 

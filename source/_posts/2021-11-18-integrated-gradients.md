@@ -1,6 +1,8 @@
 ---
 title: "Integrated Gradients"
 date: 2021-11-18 16:53:00
+updated: 2021-11-18 16:53:00
+description: "How integrated gradients attributes predictions to inputs, with sensitivity, completeness, and path-based explanations."
 categories: "Explainable AI"
 tags: "paper"
 
@@ -127,7 +129,7 @@ Authors found out that every empirical evaluation technique they could think of 
 **Idea 6: the definition of path methods**
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/path_method.4dx4pb46bpj4.png" width="55%" align="center">
+<img alt="Illustration of attribution paths between a baseline and an input." loading="lazy" decoding="async" src="https://raw.githubusercontent.com/lutaodai/blog-image-hosting/master/20210519/path_method.4dx4pb46bpj4.png" width="55%" align="center">
 <b>Image source: (Sundararajan, Taly et al. 2017)</b>
 </p>
 
