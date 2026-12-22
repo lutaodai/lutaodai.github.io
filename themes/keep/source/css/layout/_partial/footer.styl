@@ -1,26 +1,30 @@
 .footer {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
   color: var(--third-text-color);
 
   a {
-    color: var(--third-text-color);
-
-    &:hover {
-      color: var(--primary-color);
-    }
+    color: inherit;
+    text-underline-offset: 3px;
+    &:hover { text-decoration: underline; }
   }
 
   .info-container {
-    padding-bottom: 10px;
+    max-width: 960px;
+    margin: 36px auto 0;
+    padding: 24px 16px 28px;
+    border-top: 1px solid var(--border-color);
     text-align: center;
   }
 
-  .info-item {
-    margin: 5px 0;
+  .info-item { margin: 6px 0; }
+  .copyright-info { color: var(--default-text-color); }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    a { display: inline-block; padding: 8px 4px; text-decoration: underline; }
   }
-
-  .icon-animate {
-    animation: icon-animate 1.2s ease-in-out infinite;
-  }
-
+  .theme-info { font-size: 0.75rem; }
 }
