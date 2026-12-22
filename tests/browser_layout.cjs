@@ -32,6 +32,7 @@ const server = http.createServer((req,res) => {
     for (const width of [320,375,390,430,600,768,1000,1024,1440]) {
       await page.setViewportSize({width,height:900});
       await visit('/');
+      await page.mouse.move(0,0);
       const check = async () => {
         const metrics = await page.evaluate(() => {
           const rect = selector => {const r=document.querySelector(selector).getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,height:r.height};};
@@ -63,6 +64,10 @@ const server = http.createServer((req,res) => {
     for(const slug of ['2021-11-18-integrated-gradients','2021-12-25-attn-interpretability-debate','2022-01-15-gnn-ehr','2022-03-20-query2box','2022-05-03-minimalistic-intro-einsum','2024-08-11-softmax-cross-entropy-loss']) {
       await visit('/'+slug+'/');
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+      if(overflow) {
+        console.log('Overflow elements', await page.evaluate(() => Array.from(document.querySelectorAll('.article-content *')).filter(e=>e.getBoundingClientRect().right>innerWidth).slice(0,20).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,100),width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right}))));
+        await page.screenshot({path:path.join(output,'overflow-'+slug+'.png')});
+      }
       assert(!overflow,'Article overflow: '+slug);
     }
     await page.screenshot({path:path.join(output,'article-390.png')});

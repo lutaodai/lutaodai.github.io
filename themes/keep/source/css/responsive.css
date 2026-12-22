@@ -92,3 +92,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .article-content pre { overflow-x: auto; }
   .footer .info-container { margin-top: 24px; padding: 20px 16px; }
 }
+
+/* Keep long inline equations and tables within the article's reading column. */
+.article-content mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.article-content mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; padding: 2px 0; }
+.article-content table { display: block; max-width: 100%; overflow-x: auto; }
