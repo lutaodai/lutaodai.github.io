@@ -12,7 +12,7 @@
     </script>
     
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="keywords" content="Hexo Theme Keep">
     <meta name="description" content="Hexo Theme Keep">
     <meta name="author" content="Lutao Dai">
@@ -338,7 +338,7 @@ mjx-container[display="true"] + br {
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fas fa-file-word"></i> <span>613 Words</span>
+            <i class="fas fa-file-word"></i> <span>635 Words</span>
         </span>
     
     
@@ -377,7 +377,7 @@ mjx-container[display="true"] + br {
 <p>Input arrays</p>
 <ol type="1">
 <li>(P1) Repeated letters among input arrays: dimensions to be multiplied together</li>
-<li>(P2) If a label appears once, it is not summed.</li>
+<li>(P2) In implicit mode, if a label appears once, it is not summed.</li>
 <li>(P3) Repeated subscript labels in one operand take the diagonal.</li>
 </ol>
 <p>The output array</p>
@@ -421,11 +421,12 @@ mjx-container[display="true"] + br {
 <tr class="even">
 <td><code>('i,j-&gt;ij', A, B)</code></td>
 <td><code>np.outer(A, B)</code></td>
-<td>P1: no repeating letters on the left → need to derive the multiplication dimension from the output → equivalent to 'i1,1j-&gt;ij'</td>
+<td>P1: no repeating letters on the left → need to derive the multiplication dimension from the output → equivalent to broadcasting <code>A[:, None] * B[None, :]</code> (the digit 1 is not an einsum label)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="a-b-2d-arrays"><code>A</code>, <code>B</code>: 2D arrays</h2>
+<p>The diagonal and trace examples require square <code>A</code>.</p>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -497,8 +498,8 @@ mjx-container[display="true"] + br {
 </tr>
 <tr class="even">
 <td><code>('ij,kj-&gt;ijk', A, B)</code></td>
-<td><code>A[:, None] * B</code></td>
-<td><code>A[:,None]</code> is equivalent to i1j (inserting a dimension in the second position).<br>P2, P5</td>
+<td><code>A[:, :, None] * B.T[None, :, :]</code></td>
+<td>The inserted axes align the product in the output order i,j,k.<br>P2, P5</td>
 </tr>
 <tr class="odd">
 <td><code>('ij,kl-&gt;ijkl', A, B)</code></td>
@@ -575,7 +576,7 @@ mjx-container[display="true"] + br {
                               <i class="fas fa-chevron-left"></i>
                             </span>
                             <span class="title flex-center">
-                                <span class="post-nav-title-item">Softmax + Cross-Entropy Loss = Significant Gradient</span>
+                                <span class="post-nav-title-item">Softmax + Cross-Entropy Loss = Simple Logit Gradient</span>
                                 <span class="post-nav-item">Prev posts</span>
                             </span>
                         </a>
@@ -689,7 +690,7 @@ mjx-container[display="true"] + br {
             
               <span>2021</span> -
             
-            2024 <i class="fas fa-heart icon-animate"></i> <a href="/">Lutao Dai</a>
+            2026 <i class="fas fa-heart icon-animate"></i> <a href="/">Lutao Dai</a>
         </div>
         
             <script async  src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
