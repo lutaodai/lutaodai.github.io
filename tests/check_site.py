@@ -2,6 +2,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
+from datetime import datetime
 
 root = Path('public')
 slugs = ['2021-11-18-integrated-gradients', '2021-12-25-attn-interpretability-debate',
@@ -61,7 +62,13 @@ for slug in slugs:
     assert all('alt' in img for img in data.images), f'Missing image alternative: {slug}'
     assert '<h1 class="article-title">' in html
 for entry in entries:
-    assert entry.findtext('a:published', namespaces=ns) == entry.findtext('a:updated', namespaces=ns)
+    published = entry.findtext('a:published', namespaces=ns)
+    updated = entry.findtext('a:updated', namespaces=ns)
+    entry_id = entry.findtext('a:id', namespaces=ns)
+    if entry_id in {f'https://lutaodai.github.io/{slug}/' for slug in slugs}:
+        assert published == updated, f'Legacy revision date changed: {entry_id}'
+    else:
+        assert datetime.fromisoformat(updated.replace('Z', '+00:00')) >= datetime.fromisoformat(published.replace('Z', '+00:00')), f'Revision predates publication: {entry_id}'
 assert (root / 'categories/DL-Fundations/index.html').is_file()
 home = (root / 'index.html').read_text()
 assert 'selected-writing' in home and 'Skip to content' in home
