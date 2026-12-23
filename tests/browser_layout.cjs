@@ -32,6 +32,14 @@ const server = http.createServer((req,res) => {
     for (const width of [320,375,390,430,600,768,1000,1024,1440]) {
       await page.setViewportSize({width,height:900});
       await visit('/');
+      if (width === 320) {
+        const fontResult = await page.evaluate(async () => {
+          const faces = await Promise.all(['400', '700', 'italic 400', 'italic 700'].map(style => document.fonts.load(style + ' 16px "XCharter Preview"')));
+          return {loaded:faces.every(list=>list.length>0 && list.every(face=>face.status==='loaded')),family:getComputedStyle(document.body).fontFamily};
+        });
+        assert(fontResult.loaded, 'All four XCharter faces must load');
+        assert(fontResult.family.startsWith('"XCharter Preview"'), 'Body must use XCharter');
+      }
       await page.mouse.move(0,0);
       const check = async () => {
         const metrics = await page.evaluate(() => {
