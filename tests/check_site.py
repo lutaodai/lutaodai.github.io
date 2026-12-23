@@ -71,6 +71,7 @@ for entry in entries:
         assert datetime.fromisoformat(updated.replace('Z', '+00:00')) >= datetime.fromisoformat(published.replace('Z', '+00:00')), f'Revision predates publication: {entry_id}'
 assert (root / 'categories/DL-Fundations/index.html').is_file()
 home = (root / 'index.html').read_text()
-assert 'selected-writing' in home and 'Skip to content' in home
+assert 'selected-writing' not in home and 'Skip to content' in home
+assert '<h1 id="profile-name" class="eyebrow">Research notes &amp; technical writing</h1>' in home
 assert 'A Minimalistic Introduction' in home and 'An Minimalistic Introduction' not in home
 print('Article metadata, fixed existing revision dates, image alternatives and legacy category URL passed.')
