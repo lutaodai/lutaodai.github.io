@@ -1,18 +1,9 @@
 <div class="academic-home">
 <section class="academic-intro" aria-labelledby="profile-name">
-<p class="eyebrow">Research notes &amp; technical writing</p>
-<h1 id="profile-name"><%= config.author %></h1>
+<h1 id="profile-name" class="eyebrow">Research notes &amp; technical writing</h1>
 <p class="intro">Notes on machine learning, explainable AI, graph neural networks, and the mathematics behind them.</p>
 <div class="academic-links"><a href="<%- url_for('archives/') %>">All writing</a><a href="https://github.com/lutaodai">GitHub</a><a href="<%- url_for('about/') %>">About</a></div>
 </section>
-<section aria-labelledby="selected-heading"><h2 id="selected-heading">Selected writing</h2>
-<p class="section-intro">Three starting points for exploring the notes.</p>
-<ul class="selected-writing">
-<% const selected = ['2021-11-18-integrated-gradients/', '2022-03-20-query2box/', '2022-05-03-minimalistic-intro-einsum/'];
-selected.forEach(path => { const post = site.posts.toArray().find(p => p.path === path); if (!post) return; %>
-<li><h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3><p><%= post.description %></p></li>
-<% }); %>
-</ul></section>
 <section aria-labelledby="writing-heading"><h2 id="writing-heading">Writing</h2>
 <ul class="academic-posts">
 <% page.posts.forEach(post => { %>

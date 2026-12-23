@@ -27,7 +27,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .academic-home { max-width: 960px; margin: 0 auto; padding: 20px 0; color: var(--default-text-color); }
 .academic-intro { padding: 24px 0 32px; border-bottom: 1px solid var(--border-color); }
 .academic-home .eyebrow { font: 12px/1.5 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 14px; }
-.academic-home h1 { font: 500 clamp(36px,5vw,56px)/1.15 Georgia,serif; margin: 0 0 18px; }
 .academic-home .intro { max-width: 640px; font-size: 18px; line-height: 1.65; margin: 0; }
 .academic-home a { text-underline-offset: 3px; }
 .academic-home a:hover { text-decoration: underline; }
@@ -74,7 +73,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .academic-home { padding: 0; }
   .academic-intro { padding: 20px 0 24px; }
   .academic-home .eyebrow { font-size: 10px; margin-bottom: 12px; }
-  .academic-home h1 { font-size: 36px; margin-bottom: 14px; }
   .academic-home .intro { font-size: 16px; line-height: 1.6; }
   .academic-links { margin-top: 12px; gap: 8px 24px; font-size: 14px; }
   .academic-links a { padding: 12px 0; }
