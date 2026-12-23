@@ -104,3 +104,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .article-content-container .article-header .info { width: auto; height: auto; min-height: 46px; }
   .article-content-container .article-meta-info { font-size: 12px; line-height: 1.5; }
 }
+
+/* Keep the author name in XCharter and the subtitle in system sans-serif. */
+.header-wrapper .header-content .left .logo-title {
+  font-family: 'XCharter Preview', Georgia, serif;
+}
+.header-wrapper .header-content .left .logo-title .brand-secondary {
+  font-family: system-ui, sans-serif;
+}
