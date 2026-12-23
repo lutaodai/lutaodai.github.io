@@ -55,6 +55,19 @@ const server = http.createServer((req,res) => {
       await check();
       console.log('Header and homepage passed at '+width+'px, including scrolled state.');
     }
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:900});
+      await visit('/archives/');
+      assert.equal(await page.locator('.research-archive h1').textContent(),'Archives');
+      const rows=page.locator('.archive-group li');
+      const expected=fs.readdirSync('source/_posts').filter(f=>f.endsWith('.md')).length;
+      assert.equal(await rows.count(),expected,'Archive must list every article');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Archive overflow');
+      const overlaps=await rows.evaluateAll(items=>items.some(row=>row.querySelector('a').getBoundingClientRect().right>row.querySelector('time').getBoundingClientRect().left));
+      assert(!overlaps,'Archive titles overlap dates');
+      if([390,1440].includes(width)) await page.screenshot({path:path.join(output,`archives-${width}.png`),fullPage:true});
+      console.log('Archives passed at '+width+'px');
+    }
     await page.setViewportSize({width:390,height:844});
     await visit('/');
     await page.locator('.mobile .search-popup-trigger').click();
