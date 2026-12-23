@@ -1,5 +1,20 @@
-<div class="fade-in-down-animation">
-    <div class="archive-container ">
-        <%- partial('_partial/archive-list', {posts_new: site.posts}) %>
-    </div>
+<% const years = createNewArchivePosts(site.posts); %>
+<div class="research-archive">
+    <header class="archive-heading">
+        <h1>Archives</h1>
+        <span><%= site.posts.length %> <%= site.posts.length === 1 ? 'article' : 'articles' %></span>
+    </header>
+    <% years.forEach(group => { %>
+        <section class="archive-group" aria-labelledby="archive-<%= group.year %>">
+            <h2 id="archive-<%= group.year %>"><%= group.year %></h2>
+            <ul>
+                <% group.postList.forEach(post => { %>
+                    <li>
+                        <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+                        <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MMM D') %></time>
+                    </li>
+                <% }) %>
+            </ul>
+        </section>
+    <% }) %>
 </div>
